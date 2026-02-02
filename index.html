@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Proposal 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+    h1 {
+        color: #e91e63;
+        margin-bottom: 20px;
+    }
+
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+        height: 80px;
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #e91e63;
+        color: white;
+        margin-right: 20px;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #9e9e9e;
+        color: white;
+        position: absolute;
+    }
+
+    .message {
+        margin-top: 20px;
+        color: #ff1744;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hi Chhotu,<br>Will you be my Valentine?</h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="accepted()">Yes 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">No 💔</button>
+    </div>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+    const messages = [
+        "Please think on it 🥺",
+        "Last chance 😭",
+        "You can't crumble my heart 💔",
+        "Still no? My heart is fragile 🥹"
+    ];
+
+    let count = 0;
+
+    function moveNo() {
+        const noBtn = document.getElementById("noBtn");
+        const card = document.querySelector(".card");
+
+        const maxX = card.clientWidth - noBtn.clientWidth;
+        const maxY = card.clientHeight - noBtn.clientHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        document.getElementById("message").innerText =
+            messages[count % messages.length];
+
+        count++;
+    }
+
+    function accepted() {
+        document.body.innerHTML = `
+            <div style="
+                height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                background:#ffebee;
+                font-family:Segoe UI;
+                text-align:center;
+            ">
+                <h1 style="color:#e91e63;">
+                    Yaaaay, See you soon beautiful!
+                </h1>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
